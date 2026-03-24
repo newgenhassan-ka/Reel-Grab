@@ -1,0 +1,14 @@
+packages:
+  "framer-motion": "For premium smooth animations and transitions"
+  "lucide-react": "For beautiful consistent iconography"
+  "clsx": "For conditional class merging"
+  "tailwind-merge": "For conditional class merging"
+
+images:
+  - path: "artifacts/reelgrab/public/images/logo-mark.png"
+    description: "Minimalist glowing neon green abstract geometric logo mark for a fast video downloader app, professional tech aesthetic, transparent background"
+    aspect_ratio: "1:1"
+
+notes:
+  - "Using @workspace/api-client-react for API hooks as provided in the monorepo"
+  - "Frontend is fully responsive with dark mode professional styling and vibrant green accents"

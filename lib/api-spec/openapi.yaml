@@ -1,15 +1,16 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: ReelGrab API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: download
+    description: Video download operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,56 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /download/info:
+    post:
+      operationId: fetchVideoInfo
+      tags: [download]
+      summary: Fetch video info
+      description: Fetches video metadata and available download formats using yt-dlp
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VideoInfoRequest"
+      responses:
+        "200":
+          description: Video info fetched successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VideoInfoResponse"
+        "400":
+          description: Invalid URL or unsupported platform
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /download/history:
+    get:
+      operationId: getDownloadHistory
+      tags: [download]
+      summary: Get download history
+      description: Returns recent download history
+      responses:
+        "200":
+          description: Download history
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DownloadHistoryResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +84,94 @@ components:
           type: string
       required:
         - status
-
+    VideoInfoRequest:
+      type: object
+      properties:
+        url:
+          type: string
+          description: The video URL to fetch info for
+      required:
+        - url
+    VideoFormat:
+      type: object
+      properties:
+        quality:
+          type: string
+          description: Quality label (e.g. 720p, 1080p, audio only)
+        url:
+          type: string
+          description: Direct download URL
+        size:
+          type: string
+          description: File size (e.g. 12.3 MB)
+        ext:
+          type: string
+          description: File extension (mp4, webm, mp3)
+        isAudio:
+          type: boolean
+          description: Whether this is an audio-only format
+      required:
+        - quality
+        - url
+        - ext
+        - isAudio
+    VideoInfoResponse:
+      type: object
+      properties:
+        title:
+          type: string
+        thumbnail:
+          type: string
+        platform:
+          type: string
+          description: Detected platform (tiktok, instagram, facebook)
+        duration:
+          type: number
+          description: Duration in seconds
+        formats:
+          type: array
+          items:
+            $ref: "#/components/schemas/VideoFormat"
+      required:
+        - title
+        - thumbnail
+        - platform
+        - formats
+    DownloadHistoryItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        url:
+          type: string
+        platform:
+          type: string
+        title:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - url
+        - platform
+        - createdAt
+    DownloadHistoryResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/DownloadHistoryItem"
+      required:
+        - items
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+        - message

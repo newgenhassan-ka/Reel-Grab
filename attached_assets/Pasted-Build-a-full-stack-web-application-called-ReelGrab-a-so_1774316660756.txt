@@ -1,0 +1,188 @@
+Build a full-stack web application called **"ReelGrab"**, a social media video downloader that supports TikTok, Instagram, and Facebook (only public content and where permitted).
+
+The app must be production-ready, cleanly structured, and exportable as a ZIP file.
+
+---
+
+## 🧱 TECH STACK
+
+* Frontend: React (with Vite)
+* Backend: Node.js + Express
+* Database: MongoDB (Mongoose)
+* Video extraction: yt-dlp (server-side)
+* Styling: Tailwind CSS (dark theme with green accents)
+
+---
+
+## 📁 PROJECT STRUCTURE (VERY IMPORTANT)
+
+reelgrab/
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── VideoCard.jsx
+│   │   │   ├── DownloadOptions.jsx
+│   │   │   └── Loader.jsx
+│   │   ├── pages/
+│   │   │   └── Home.jsx
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── index.html
+│
+├── server/
+│   ├── routes/
+│   │   └── download.js
+│   ├── controllers/
+│   │   └── downloadController.js
+│   ├── models/
+│   │   └── DownloadHistory.js
+│   ├── utils/
+│   │   └── ytdlp.js
+│   └── server.js
+│
+├── .env
+├── package.json
+└── README.md
+
+---
+
+## 🎯 CORE FUNCTIONALITY
+
+1. User pastes a video URL
+2. Backend detects platform (TikTok, Instagram, Facebook)
+3. yt-dlp fetches:
+
+   * video title
+   * thumbnail
+   * available formats
+4. Frontend displays:
+
+   * preview card
+   * download buttons
+5. User downloads video
+
+---
+
+## 🔌 API DESIGN
+
+POST /api/download
+
+Request:
+{
+"url": "video link"
+}
+
+Response:
+{
+"title": "...",
+"thumbnail": "...",
+"formats": [
+{ "quality": "720p", "url": "...", "size": "..." }
+]
+}
+
+---
+
+## 🎨 UI DESIGN
+
+* Dark theme (#0f172a background)
+* Green accent (#22c55e)
+* Clean centered layout
+
+### Sections:
+
+1. Navbar (logo + name)
+2. Hero:
+
+   * Title: "Download Videos Instantly"
+   * Input field
+   * Download button
+3. Video Preview Card
+4. Download Options
+
+---
+
+## 💰 MONETIZATION (IMPORTANT)
+
+Add ad placeholders in frontend:
+
+* Top banner (header)
+* Below video preview
+* Footer
+
+Use placeholder divs like:
+
+<div class="ad-banner">Ad Space</div>
+
+---
+
+## 🗄️ DATABASE
+
+Create MongoDB schema:
+
+DownloadHistory:
+
+* url
+* platform
+* timestamp
+
+Save each successful download request.
+
+---
+
+## ⚙️ EXTRA FEATURES
+
+* Loading spinner while fetching
+* Error messages:
+
+  * Invalid URL
+  * Private video
+* "Download another" reset button
+* Clipboard paste button
+
+---
+
+## 🔐 SECURITY
+
+* Rate limiting (basic)
+* Validate URLs
+* Only allow public content
+* Add disclaimer in footer:
+  "This tool respects platform policies. Users must follow copyright laws."
+
+---
+
+## 🚀 DEPLOYMENT READY
+
+* Add scripts:
+
+  * npm run dev
+  * npm run build
+* Ensure project runs locally with:
+  npm install
+  npm run dev
+
+---
+
+## 📦 ZIP REQUIREMENT
+
+The final output MUST:
+
+* Be cleanly structured
+* Run without errors
+* Be ready to download as ZIP
+* Include all dependencies and instructions in README.md
+
+---
+
+## 💡 BONUS (if possible)
+
+* MP3 audio extraction
+* Copy download link button
+* Mobile responsive design
+* API ready for future mobile app
+
+---
+
+Build the full working app with all files included.
